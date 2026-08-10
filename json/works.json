@@ -1,0 +1,114 @@
+[
+    {
+        "id": 1,
+        "title": "ポートフォリオサイト",
+        "image": "portfolio.png",
+        "tags": ["HTML / CSS", "JavaScript", "Vue.js"],
+        "link": "https://saki9219.github.io/portfolio_site/",
+        "github":"https://github.com/saki9219/portfolio_site",
+        "summary": "就職活動を目的として制作したポートフォリオサイトです。制作物やこれまでの経験、習得したスキルを掲載しています。",
+        "points": [
+            "Vue.jsでヘッダーや作品一覧、モーダルをコンポーネント化",
+            "作品情報をJSONで管理し、保守性を向上",
+            "モバイルファーストで設計し、レスポンシブ対応を実装"
+        ]
+    },
+    {
+        "id": 2,
+        "title": "架空のWebサイト「ふくおか餃子FES」",
+        "image": "gyoza_fes.png",
+        "tags": ["HTML / CSS", "JavaScript", "Vue.js"],
+        "link": "https://saki9219.github.io/gyoza_fes/",
+        "github":"https://github.com/saki9219/gyoza_fes",
+        "summary": "架空のイベント「ふくおか餃子FES」を想定して制作したWebサイトです。",
+        "points": [
+            "イベントの楽しさが伝わる配色と親しみやすいデザイン",
+            "Vue.js・JSONでのメニュー管理とSwiper.jsでスライダーを実装",
+            "モバイルファーストで設計し、レスポンシブ対応を実装"
+        ]
+    },
+    {
+        "id": 3,
+        "title": "家計簿アプリ「Monee」",
+        "image": "household_app.png",
+        "tags": ["HTML / CSS", "JavaScript", "Vue.js"],
+        "link": "https://saki9219.github.io/household_app/",
+        "github":"https://github.com/saki9219/household_app",
+        "summary": "毎月の収入と支出を記録し、お金の流れを確認できる家計簿アプリです。",
+        "points": [
+            "Vue.jsで画面をコンポーネント化",
+            "円グラフで支出の内訳を可視化",
+            "LocalStorageを利用してデータを保存"
+        ]
+    },
+    {
+        "id": 4,
+        "title": "お天気情報アプリ「SORA LOG」",
+        "image": "weather_app.png",
+        "tags": ["HTML / CSS", "JavaScript"],
+        "link": "https://saki9219.github.io/weather_app/",
+        "github":"https://github.com/saki9219/weather_app",
+        "summary": "都市を選択すると、現在・1時間ごと・週間の天気情報を確認できるWebアプリです。",
+        "points": [
+            "Open-Meteo APIと連携し、天気情報を非同期で取得",
+            "都市選択に応じて表示内容を動的に切り替え",
+            "モバイルファーストでレスポンシブ対応"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "架空のWebサイト「WCB CAFE」",
+        "image": "wcbcafe.png",
+        "tags": ["HTML / CSS", "JavaScript", "Vue.js"],
+        "link": "https://saki9219.github.io/wcbcafe/",
+        "github":"https://github.com/saki9219/wcbcafe",
+        "summary": "架空のカフェを想定して制作したWebサイトです。",
+        "points": [
+            "Vue.jsで共通部分をコンポーネント化",
+            "メニューをJSONから動的に表示",
+            "モバイルファーストでレスポンシブ対応"
+        ]
+    },
+    {
+        "id": 6,
+        "title": "ストレス診断アプリ「STRESS CHECK」",
+        "image": "shindan_app.png",
+        "tags": ["HTML / CSS", "JavaScript", "Bootstrap"],
+        "link": "https://saki9219.github.io/shindan_app/",
+        "github":"https://github.com/saki9219/shindan_app",
+        "summary": "質問に回答すると、診断結果を表示するセルフチェックアプリです。",
+        "points": [
+            "JavaScriptを用いて質問の切り替えや診断結果を動的に表示",
+            "BootstrapをベースにUIをカスタマイズ",
+            "回答内容に応じて診断結果・アイコン・アドバイスを切り替えるロジックを実装"
+        ]
+    },
+    {
+        "id": 7,
+        "title": "BMI判定アプリ「My BMI」",
+        "image": "bmi_app.png",
+        "tags": ["HTML / CSS", "JavaScript"],
+        "link": "https://saki9219.github.io/bmi_app/",
+        "github":"https://github.com/saki9219/bmi_app",
+        "summary": "身長と体重を入力すると、BMIの数値と判定結果を確認できるアプリです。",
+        "points": [
+            "JavaScriptでBMI計算ロジックを実装",
+            "入力値のバリデーションを追加",
+            "LocalStorageを利用してデータを保存"
+        ]
+    },
+    {
+        "id": 8,
+        "title": "おみくじアプリ",
+        "image": "omikuji_app.png",
+        "tags": ["HTML / CSS", "JavaScript", "Vue.js"],
+        "link": "https://saki9219.github.io/omikuji_app/",
+        "github":"https://github.com/saki9219/omikuji_app",
+        "summary": "ボタンを押すと、ランダムに運勢を表示するおみくじアプリです。",
+        "points": [
+            "JavaScriptの乱数を使用して、6種類の運勢からランダムに結果を表示",
+            "Vue.jsのデータバインディングを活用し、結果表示とボタンの文言を切り替え",
+            "モバイルファーストでレスポンシブ対応"
+        ]
+    }
+]

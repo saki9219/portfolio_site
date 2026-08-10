@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="栁瀬早紀のポートフォリオサイト。フロントエンド開発、Web制作の実績を掲載しています。">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Saki Yanase Portfolio</title>
+    <!-- ファビコン -->
+    <link rel="icon" href="img/favicon.ico">
+    <!-- リセットCSS -->
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <!-- オリジナルCSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Googleフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Vue2の読み込み -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.11/dist/vue.js"></script>
+</head>
+
+<body id="top">
+    <div id="app">
+        <header-component
+        :is-nav-open="isNavOpen"
+        @close-nav="closeNav"
+        @toggle-nav="toggleNav"
+        ></header-component>
+        <section class="mv">
+            <div id="mainvisual">
+                <img src="img/mv.png" alt="Saki Yanase Portfolioのメインビジュアル">
+            </div>
+            <div class="section-mv">
+                <div class="section-mvtext">
+                    <h1 class="mv-title">Saki Yanase's<br>Portfolio Website</h1>
+                    <p class="mv-subtitle">I'm growing Frontend Developer.</p>
+                </div>
+            </div>
+        
+        </section>
+        <main>
+            <section id="works" class="wrapper">
+                <h2 class="section-title">Works</h2>
+                <p class="sub-title">制作物</p>
+                <work-grid
+                :items="worksList"
+                @show-detail="openModal"
+                ></work-grid>
+                <modal-component
+                :item="item"
+                :is-open="isModalOpen"
+                @close="closeModal"
+                ></modal-component>
+            </section>
+            <section id="about" class="wrapper">
+                <h2 class="section-title">About</h2>
+                <p class="sub-title">わたしについて</p>
+                <div class="about-content">
+                    <img src="img/profile.png" alt="栁瀬早紀">
+                    <div class="about-content-body">
+                        <h3 class="about-title">Saki Yanase</h3>
+                        <p class="about-subtitle">栁瀬 早紀</p>
+                        <p class="about-text">1999年生まれ / 福岡県在住</p>
+                        <p class="about-text">前職の自治体では、市税システムの運用保守業務に携わり、ヘルプデスク業務を通じてWebシステムのデザインや操作性が、システムの利便性や業務効率に直結することを実感しました。</p>    
+                        <p class="about-text">この経験から、「仕組みを作る側」として、より本質的な課題解決に携わりたいという思いが芽生え、IT業界でキャリアを形成したいと考えるようになりました。</p>
+                        <p class="about-text">現在は、職業訓練校でWeb開発を学習しながら、デザインからコーディングまで一貫して対応できるフロントエンドエンジニアとしての就職を目指しています。</p>
+                    </div>
+                </div>
+                <div class="skill-content">
+                    <h3 class="skill-title">Skill</h3>
+                    <p class="skill-subtitle">できること</p>
+                    <h4 class="skill-element">《言語》</h4>
+                    <p class="skill-text">HTML / CSS（レスポンシブ対応）<br>
+                        JavaScript（UIの動的処理・バリデーション・DOM操作）<br>
+                        Vue.js（コンポーネント・表示制御）</p>
+                        <h4 class="skill-element">《ソフト》</h4>
+                        <p class="skill-text">Visual Studio Code / Figma / GitHub / Canva</p>
+                        <h4 class="skill-element">《強み》</h4>
+                        <p class="skill-text">デザインカンプ（Figma）をもとにした正確なコーディング<br>
+                            レスポンシブ対応を前提としたレイアウト設計<br>
+                            JavaScriptによる動きのあるUI実装<br>
+                            Vue.jsを使ったコンポーネント化・表示制御・リスト生成などのUI実装
+                        </p>
+            </div>
+            </section>
+
+            <section id="contact" class="wrapper">
+                <h2 class="section-title">Contact</h2>
+                <p class="sub-title">お問い合わせ</p>
+                <p class="contact-text">お問い合わせは下記よりお願いいたします</p>
+                <form id="form" novalidate>
+                    <div class="form-element">
+                        <label for="user-name">
+                            お名前（必須）
+                        </label>
+                            <input type="text" name="user-name" id="user-name" v-model="userName" :class="{ 'is-invalid': nameError }" @input="validateName">
+                            <p class="text-error" v-if="nameError">{{nameError}}</p>
+                    </div>
+                    <div class="form-element">
+                        <label for="email">
+                            メールアドレス（必須）
+                        </label>
+                            <input type="email" name="email" id="email" v-model="email" :class="{ 'is-invalid': emailError }" @input="validateEmail">
+                            <p class="text-error" v-if="emailError">{{emailError}}</p>
+                    </div>
+                    <div class="form-element">
+                        <label for="message">
+                            お問い合わせ内容
+                        </label>
+                            <textarea name="message" id="message"></textarea>
+                        
+                    </div>
+                    <div class="button">
+                        <input type="submit" value="送信" :disabled="!canSubmit">
+                    </div>
+                </form>
+            </section>
+        </main>
+        
+        <footer-component></footer-component>
+        <button type="button" class="btn-pagetop" aria-label="ページ上部へ戻る"></button>
+    </div>
+    <script src="js/app.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/form.js"></script>
+</body>
+</html>
